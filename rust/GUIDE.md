@@ -191,6 +191,40 @@ let file = match fs::File::open(path) {
 };
 ```
 
+**`f`とは？（パターン変数）**
+
+`Ok(f)`の`f`は**パターン変数**と呼ばれ、`Result`型の中身を取り出して束縛する変数名です。
+
+```rust
+// fs::File::open(path) は Result<File, Error> を返す
+// Ok(f) にマッチした場合、f には File が束縛される
+
+Ok(f) => f,
+//  ↑      ↑
+//  |      この f は上の f と同じ（取り出した値を返す）
+//  この f に File が入る
+```
+
+変数名は自由につけられます：
+```rust
+Ok(file) => file,           // fileという名前でもOK
+Ok(opened_file) => opened_file,  // 長い名前でもOK
+Ok(x) => x,                 // 短くxでもOK
+```
+
+TypeScriptで例えると、分割代入に近い概念です：
+```typescript
+// TypeScriptの分割代入
+const { data } = await fetchSomething();
+//       ↑ これがRustのパターン変数に相当
+
+// Rustのパターンマッチ
+let file = match fs::File::open(path) {
+    Ok(f) => f,  // fにファイルハンドルが入る
+    // ...
+};
+```
+
 **TypeScript比較:**
 ```typescript
 // TypeScriptではtry-catchを使う
